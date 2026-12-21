@@ -86,6 +86,14 @@ public class JobDao {
         return keys;
     }
 
+    public List<JobDetail> getJobDetails(GroupMatcher<JobKey> matcher) throws JobPersistenceException {
+        List<JobDetail> jobs = new ArrayList<>();
+        for (Document doc : jobCollection.find(queryHelper.matchingKeysConditionFor(matcher))) {
+            jobs.add(jobConverter.toJobDetail(doc));
+        }
+        return jobs;
+    }
+
     public Collection<ObjectId> idsOfMatching(GroupMatcher<JobKey> matcher) {
         List<ObjectId> list = new ArrayList<ObjectId>();
         for (Document doc : findMatching(matcher)) {

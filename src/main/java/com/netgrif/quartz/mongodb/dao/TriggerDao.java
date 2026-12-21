@@ -109,6 +109,22 @@ public class TriggerDao {
         return triggers;
     }
 
+    public List<OperableTrigger> getTriggersByJobIdsAndGroup(Collection<ObjectId> jobIds,
+                                                             GroupMatcher<TriggerKey> triggerMatcher)
+            throws JobPersistenceException {
+        List<OperableTrigger> triggers = new ArrayList<>();
+        if (jobIds.isEmpty()) {
+            return triggers;
+        }
+        Bson filter = Filters.and(
+                Filters.in(Constants.TRIGGER_JOB_ID, jobIds),
+                queryHelper.matchingKeysConditionFor(triggerMatcher));
+        for (Document doc : triggerCollection.find(filter)) {
+            triggers.add(triggerConverter.toTrigger(doc));
+        }
+        return triggers;
+    }
+
     public Set<TriggerKey> getTriggerKeys(GroupMatcher<TriggerKey> matcher) {
         Set<TriggerKey> keys = new HashSet<TriggerKey>();
         Bson query = queryHelper.matchingKeysConditionFor(matcher);

@@ -262,6 +262,11 @@ public class MongoDBJobStore implements JobStore, Constants {
     }
 
     @Override
+    public List<JobDetail> getJobDetails(GroupMatcher<JobKey> matcher) throws JobPersistenceException {
+        return assembler.jobDao.getJobDetails(matcher);
+    }
+
+    @Override
     public void storeTrigger(OperableTrigger newTrigger, boolean replaceExisting)
             throws JobPersistenceException {
         assembler.persister.storeTrigger(newTrigger, replaceExisting);
@@ -371,6 +376,11 @@ public class MongoDBJobStore implements JobStore, Constants {
     @Override
     public List<OperableTrigger> getTriggersForJob(JobKey jobKey) throws JobPersistenceException {
         return assembler.persister.getTriggersForJob(jobKey);
+    }
+
+    @Override
+    public List<OperableTrigger> getTriggersByJobAndTriggerGroup(GroupMatcher<JobKey> jobMatcher, GroupMatcher<TriggerKey> triggerMatcher) throws JobPersistenceException {
+        return assembler.persister.getTriggersByJobAndTriggerGroup(jobMatcher, triggerMatcher);
     }
 
     @Override

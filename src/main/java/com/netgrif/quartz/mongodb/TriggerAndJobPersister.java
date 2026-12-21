@@ -11,6 +11,7 @@ import org.quartz.JobDetail;
 import org.quartz.JobKey;
 import org.quartz.JobPersistenceException;
 import org.quartz.TriggerKey;
+import org.quartz.impl.matchers.GroupMatcher;
 import org.quartz.spi.OperableTrigger;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -36,6 +37,12 @@ public class TriggerAndJobPersister {
         return triggerDao.getTriggersForJob(doc);
     }
 
+    public List<OperableTrigger> getTriggersByJobAndTriggerGroup(GroupMatcher<JobKey> jobMatcher,
+                                                                 GroupMatcher<TriggerKey> triggerMatcher)
+            throws JobPersistenceException {
+        return triggerDao.getTriggersByJobIdsAndGroup(jobDao.idsOfMatching(jobMatcher), triggerMatcher);
+    }
+
     public boolean removeJob(JobKey jobKey) {
         Bson keyObject = Keys.toFilter(jobKey);
         Document item = jobDao.getJob(keyObject);
@@ -48,10 +55,11 @@ public class TriggerAndJobPersister {
     }
 
     public boolean removeJobs(List<JobKey> jobKeys) throws JobPersistenceException {
+        boolean allFound = true;
         for (JobKey key : jobKeys) {
-            removeJob(key);
+            allFound = removeJob(key) && allFound;
         }
-        return false;
+        return allFound;
     }
 
     public boolean removeTrigger(TriggerKey triggerKey) {
@@ -67,11 +75,11 @@ public class TriggerAndJobPersister {
     }
 
     public boolean removeTriggers(List<TriggerKey> triggerKeys) throws JobPersistenceException {
-        //FIXME return boolean allFound = true when all removed
+        boolean allFound = true;
         for (TriggerKey key : triggerKeys) {
-            removeTrigger(key);
+            allFound = removeTrigger(key) && allFound;
         }
-        return false;
+        return allFound;
     }
 
     public boolean removeTriggerWithoutNextFireTime(OperableTrigger trigger) {

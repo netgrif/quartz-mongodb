@@ -6,6 +6,7 @@ import org.bson.conversions.Bson;
 import org.quartz.impl.matchers.GroupMatcher;
 
 import java.util.Collection;
+import java.util.regex.Pattern;
 
 public class QueryHelper {
 
@@ -15,12 +16,13 @@ public class QueryHelper {
         switch (matcher.getCompareWithOperator()) {
             case EQUALS:
                 return Filters.eq(Keys.KEY_GROUP, compareToValue);
+            // The matcher value is a literal string (as in RAMJobStore), so regex metacharacters must be escaped.
             case STARTS_WITH:
-                return Filters.regex(Keys.KEY_GROUP, "^" + compareToValue + ".*");
+                return Filters.regex(Keys.KEY_GROUP, "^" + Pattern.quote(compareToValue));
             case ENDS_WITH:
-                return Filters.regex(Keys.KEY_GROUP, ".*" + compareToValue + "$");
+                return Filters.regex(Keys.KEY_GROUP, Pattern.quote(compareToValue) + "$");
             case CONTAINS:
-                return Filters.regex(Keys.KEY_GROUP, compareToValue);
+                return Filters.regex(Keys.KEY_GROUP, Pattern.quote(compareToValue));
         }
 
         return new BsonDocument();
