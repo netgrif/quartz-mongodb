@@ -8,7 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Maven coordinates since 1.0.0-RC.1: `com.netgrif:quartz-mongodb-connector`.
 For the history before the fork see [Upstream history](#upstream-history).
 
-## [1.1.0] - Unreleased
+## [Unreleased]
+
+## [1.1.0] - 2026-12-22
 
 ### Added
 - Implementation of the `JobStore` methods introduced in Quartz 2.5:
@@ -119,7 +121,8 @@ and in the upstream repository.
 [#1]: https://github.com/netgrif/quartz-mongodb/pull/1
 [#2]: https://github.com/netgrif/quartz-mongodb/pull/2
 [#3]: https://github.com/netgrif/quartz-mongodb/pull/3
-[1.1.0]: https://github.com/netgrif/quartz-mongodb/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/netgrif/quartz-mongodb/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/netgrif/quartz-mongodb/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/netgrif/quartz-mongodb/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/netgrif/quartz-mongodb/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/netgrif/quartz-mongodb/compare/v1.0.0-RC.1...v1.0.0
