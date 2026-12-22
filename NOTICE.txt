@@ -1,0 +1,13 @@
+NETGRIF Quartz MongoDB (quartz-mongodb-connector)
+Copyright 2023-2026 NETGRIF, s.r.o.
+
+This product is a fork of quartz-mongodb
+(https://github.com/michaelklishin/quartz-mongodb), a MongoDB-based job store
+for the Quartz scheduler, originally developed by MuleSoft, Inc. and later
+maintained by Michael S. Klishin and contributors.
+
+Copyright 2011 MuleSoft, Inc.
+Copyright 2012-2016 Michael S. Klishin
+
+This product is licensed under the Apache License, Version 2.0
+(see LICENSE.txt).

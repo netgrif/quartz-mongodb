@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Integration tests (require MongoDB on localhost:27017) for group-based queries added in Quartz 2.5
+ * Integration tests (require MongoDB on localhost, see {@link MongoHelper#DEFAULT_MONGO_PORT}) for group-based queries added in Quartz 2.5
  * and for the related fixes in group matching and bulk removal.
  */
 class MongoDBJobStoreGroupQueryTest {

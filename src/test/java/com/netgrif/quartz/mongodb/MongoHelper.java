@@ -15,7 +15,10 @@ public class MongoHelper {
 
     public static final String testDatabaseName = "quartz_mongodb_test";
 
-    public static final int DEFAULT_MONGO_PORT = 27017;
+    /**
+     * Port of the MongoDB instance used by the tests, configurable with {@code -Dmongodb.port=...} (defaults to 27017).
+     */
+    public static final int DEFAULT_MONGO_PORT = Integer.getInteger("mongodb.port", 27017);
 
     private static final MongoClient client = MongoClients.create(
             MongoClientSettings.builder()
